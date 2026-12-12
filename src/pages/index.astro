@@ -1,0 +1,13 @@
+---
+import { getEntry } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import { renderDoc } from '../lib/markdown';
+
+const readme = await getEntry('docs', 'README.md');
+const doc = await renderDoc('README.md', readme!.body!);
+const title = doc.title.replace(/™$/, '');
+---
+
+<Base title={title} description={doc.title} path="/">
+  <article class="home" set:html={doc.html} />
+</Base>

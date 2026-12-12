@@ -1,0 +1,80 @@
+---
+import '../styles/global.css';
+import '../styles/prose.css';
+import '../styles/home.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { SITE } from '../lib/routes';
+
+interface Props {
+  title: string;
+  description: string;
+  path: string;
+}
+const { title, description, path } = Astro.props;
+const url = SITE + (path === '/' ? '/' : path);
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={url} />
+    <link rel="sitemap" href="/sitemap.xml" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#f8f6f1" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#1e1e1d" media="(prefers-color-scheme: dark)" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Open Model Kit" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={url} />
+    <meta name="twitter:card" content="summary" />
+    <script is:inline>
+      // Before first paint: a theme picked earlier on this device wins over the system.
+      try {
+        var t = localStorage.getItem('omk-theme');
+        if (t === 'paper' || t === 'graphite') document.documentElement.dataset.theme = t;
+      } catch (e) {}
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#content">Skip to content</a>
+    <Header current={path} />
+    <main id="content" class="page">
+      <slot />
+      <Footer />
+    </main>
+    <script>
+      // Copy buttons on code blocks (added only where scripts run).
+      for (const block of document.querySelectorAll<HTMLElement>('.code-block')) {
+        const pre = block.querySelector('pre');
+        if (!pre) continue;
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'copy';
+        button.textContent = 'Copy';
+        button.addEventListener('click', async () => {
+          try {
+            await navigator.clipboard.writeText(pre.innerText.replace(/\n$/, ''));
+            button.textContent = 'Copied';
+          } catch {
+            // No clipboard access: select the code so the reader can copy it.
+            getSelection()?.selectAllChildren(pre);
+          }
+          setTimeout(() => (button.textContent = 'Copy'), 1600);
+        });
+        block.append(button);
+
+        // Fade the right edge while there is code to scroll to.
+        const edge = () =>
+          block.classList.toggle('more-right', pre.scrollLeft + pre.clientWidth < pre.scrollWidth - 1);
+        pre.addEventListener('scroll', edge, { passive: true });
+        new ResizeObserver(edge).observe(pre);
+      }
+    </script>
+  </body>
+</html>

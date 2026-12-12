@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://openmodelkit.org/sitemap.xml

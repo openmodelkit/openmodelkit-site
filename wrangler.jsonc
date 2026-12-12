@@ -1,0 +1,16 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  // A static site: Workers static assets, no Worker code (no "main").
+  "name": "openmodelkit",
+  "compatibility_date": "2026-12-12",
+  "assets": {
+    // Only the build output is uploaded.
+    "directory": "./dist",
+    // /spec serves spec.html; /spec/ redirects to /spec.
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page"
+  },
+  // A custom domain creates its DNS record and certificate. www is served by
+  // the small Worker in www-redirect/, which sends it here with a 301.
+  "routes": [{ "pattern": "openmodelkit.org", "custom_domain": true }]
+}

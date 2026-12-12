@@ -1,0 +1,8 @@
+{
+  "$schema": "../node_modules/wrangler/config-schema.json",
+  // Answers only on www.openmodelkit.org, and only with a redirect to the apex.
+  "name": "openmodelkit-www",
+  "compatibility_date": "2026-12-12",
+  "main": "index.js",
+  "routes": [{ "pattern": "www.openmodelkit.org", "custom_domain": true }]
+}

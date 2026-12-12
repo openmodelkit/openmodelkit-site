@@ -1,0 +1,23 @@
+---
+import { getEntry } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import { renderDoc } from '../lib/markdown';
+import { ROUTES } from '../lib/routes';
+import TocSpy from './TocSpy.astro';
+
+interface Props {
+  source: string;
+  toc?: boolean;
+}
+const { source, toc = false } = Astro.props;
+const entry = await getEntry('docs', source);
+if (!entry?.body) throw new Error(`Missing document: ${source}`);
+const doc = await renderDoc(source, entry.body, { toc });
+const path = ROUTES[source];
+const title = `${doc.title} · Open Model Kit`;
+---
+
+<Base title={title} description={doc.title} path={path}>
+  <article class="prose" set:html={doc.html} />
+  {toc && <TocSpy />}
+</Base>

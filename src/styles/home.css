@@ -1,0 +1,153 @@
+/* The home page: the README in the mockup's exact layout. */
+
+.home h1.hero {
+  margin: 0;
+  font-size: 36px;
+  font-weight: 400;
+  letter-spacing: -0.025em;
+  line-height: 1.1;
+}
+
+@media (min-width: 640px) {
+  .home h1.hero {
+    font-size: 46px;
+  }
+}
+
+.home h1.hero em {
+  font-style: italic;
+}
+
+.home > p {
+  margin: 1.25rem 0 0;
+}
+
+.home > p.lead {
+  margin-top: 2.25rem;
+  font-size: 1.18rem;
+  line-height: 1.62;
+}
+
+.home-section {
+  margin-top: 4rem;
+  padding-top: 2.5rem;
+  border-top: 1px solid var(--s-line);
+}
+
+.home-section h2 {
+  margin: 0;
+  font-size: 25px;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+.home-section > p {
+  margin: 1.5rem 0 0;
+  font-size: 17px;
+  color: var(--s-muted);
+}
+
+.home-section h2 + p {
+  margin-top: 1rem;
+}
+
+/* What a kit contains */
+.home-section .table-wrap {
+  margin-top: 1.5rem;
+}
+
+.home-section table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 16.5px;
+  line-height: 1.58;
+}
+
+.home-section thead {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+}
+
+.home-section tbody tr {
+  border-bottom: 1px solid var(--s-line);
+}
+
+.home-section tbody tr:last-child {
+  border-bottom: 0;
+}
+
+.home-section td {
+  padding: 0.875rem 0;
+  vertical-align: top;
+}
+
+.home-section td:first-child {
+  padding-right: 1.5rem;
+  font-style: italic;
+  white-space: nowrap;
+}
+
+.home-section td:first-child strong {
+  font-weight: inherit;
+}
+
+.home-section td + td {
+  color: var(--s-muted);
+}
+
+/* Principles */
+.home-section ol {
+  counter-reset: principle;
+  list-style: none;
+  margin: 1.75rem 0 0;
+  padding-left: 0;
+  font-size: 17.5px;
+  line-height: 1.64;
+}
+
+.home-section ol li {
+  counter-increment: principle;
+  display: grid;
+  grid-template-columns: 1.8rem 1fr;
+  gap: 0.5rem;
+  align-items: baseline;
+}
+
+.home-section ol li + li {
+  margin-top: 1.25rem;
+}
+
+.home-section ol li::before {
+  content: counter(principle) '.';
+  color: var(--s-muted);
+  font-variant-numeric: oldstyle-nums;
+  font-size: 0.95rem;
+}
+
+.home-section ol strong {
+  font-weight: 600;
+}
+
+/* Start using: link rows */
+.home-section ul.link-rows {
+  list-style: none;
+  margin: 1.5rem 0 0;
+  padding-left: 0;
+  font-size: 16.5px;
+}
+
+.home-section ul.link-rows li + li {
+  margin-top: 0.75rem;
+}
+
+.home-section .link-note {
+  margin-left: 0.5rem;
+  font-size: 13.5px;
+  color: var(--s-muted);
+}

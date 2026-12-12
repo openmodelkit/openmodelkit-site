@@ -1,0 +1,69 @@
+---
+// Marks, in the table of contents, the section being read.
+---
+
+<script>
+  const links = new Map<string, HTMLAnchorElement>();
+  for (const a of document.querySelectorAll<HTMLAnchorElement>('.toc a[href^="#"]')) {
+    links.set(decodeURIComponent(a.hash.slice(1)), a);
+  }
+  const headings = [...document.querySelectorAll<HTMLElement>('.prose :is(h2, h3)[id]')].filter((h) => links.has(h.id));
+
+  let current: HTMLAnchorElement | undefined;
+  const update = () => {
+    // The last heading above the top third of the window is the one being read.
+    const line = window.innerHeight / 3;
+    let active: HTMLElement | undefined;
+    for (const h of headings) {
+      if (h.getBoundingClientRect().top <= line) active = h;
+      else break;
+    }
+    const link = active ? links.get(active.id) : undefined;
+    if (link === current) return;
+    current?.removeAttribute('aria-current');
+    link?.setAttribute('aria-current', 'location');
+    current = link;
+  };
+
+  let queued = false;
+  addEventListener(
+    'scroll',
+    () => {
+      if (queued) return;
+      queued = true;
+      requestAnimationFrame(() => {
+        queued = false;
+        update();
+      });
+    },
+    { passive: true },
+  );
+  addEventListener('resize', update);
+  update();
+
+  // In the side column the list scrolls without a system scrollbar; a thin
+  // thumb shows where it is while it moves, then fades.
+  const toc = document.querySelector<HTMLElement>('.toc');
+  const list = toc?.querySelector<HTMLElement>(':scope > ol');
+  if (toc && list) {
+    const thumb = document.createElement('div');
+    thumb.className = 'toc-thumb';
+    thumb.setAttribute('aria-hidden', 'true');
+    toc.append(thumb);
+    let hide: number | undefined;
+    list.addEventListener(
+      'scroll',
+      () => {
+        const { scrollTop, scrollHeight, clientHeight, offsetTop } = list;
+        if (scrollHeight <= clientHeight) return;
+        const height = Math.max(24, (clientHeight / scrollHeight) * clientHeight);
+        thumb.style.height = `${height}px`;
+        thumb.style.top = `${offsetTop + (scrollTop / (scrollHeight - clientHeight)) * (clientHeight - height)}px`;
+        thumb.classList.add('visible');
+        clearTimeout(hide);
+        hide = window.setTimeout(() => thumb.classList.remove('visible'), 700);
+      },
+      { passive: true },
+    );
+  }
+</script>

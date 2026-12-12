@@ -1,0 +1,19 @@
+---
+import Base from '../layouts/Base.astro';
+import { readRepoFile } from '../lib/markdown';
+
+// LICENSE and NOTICE are plain text: shown as they are.
+const license = readRepoFile('LICENSE');
+const notice = readRepoFile('NOTICE');
+const heading = 'Apache License, Version 2.0';
+---
+
+<Base title={`${heading} · Open Model Kit`} description={heading} path="/license">
+  <article class="prose">
+    <h1>{heading}</h1>
+    <p class="plain-text-label" id="notice">NOTICE</p>
+    <pre class="plain-text" tabindex="0" aria-labelledby="notice">{notice}</pre>
+    <p class="plain-text-label" id="license">LICENSE</p>
+    <pre class="plain-text" tabindex="0" aria-labelledby="license">{license}</pre>
+  </article>
+</Base>

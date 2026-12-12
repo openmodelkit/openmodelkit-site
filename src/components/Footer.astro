@@ -1,0 +1,17 @@
+---
+import { getEntry } from 'astro:content';
+import { renderFooter } from '../lib/markdown';
+
+// The footer is the end of the README, after its rule.
+const readme = await getEntry('docs', 'README.md');
+const html = await renderFooter(readme!.body!);
+const [links, ...rest] = html.split(/(?=<p class="footer-note")/);
+---
+
+<footer class="site-footer font-ui">
+  <div class="footer-row">
+    <span>Open Model Kit · Spec 0.1</span>
+    <Fragment set:html={links} />
+  </div>
+  <Fragment set:html={rest.join('')} />
+</footer>

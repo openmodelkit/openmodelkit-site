@@ -1,0 +1,24 @@
+---
+import { GITHUB } from '../lib/routes';
+import ThemeToggle from './ThemeToggle.astro';
+
+interface Props {
+  current: string;
+}
+const { current } = Astro.props;
+const nav = [
+  { href: '/docs/cli', label: 'Docs', active: current.startsWith('/docs') },
+  { href: '/spec', label: 'Spec 0.1', active: current.startsWith('/spec') },
+];
+---
+
+<header class="site-header font-ui">
+  <a href="/" class="brand" aria-current={current === '/' ? 'page' : undefined}>Open Model Kit</a>
+  <nav aria-label="Primary" class="site-nav">
+    {nav.map((item) => (
+      <a href={item.href} class="doc-link" aria-current={item.active ? 'page' : undefined}>{item.label}</a>
+    ))}
+    <a href={GITHUB} target="_blank" rel="noreferrer" class="doc-link">GitHub</a>
+    <ThemeToggle />
+  </nav>
+</header>
