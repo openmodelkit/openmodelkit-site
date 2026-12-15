@@ -84,17 +84,19 @@
 
 /* ---------- Inline code ---------- */
 
-.prose :not(pre) > code {
+:is(.prose, .home) :not(pre) > code {
   font-family: var(--font-mono);
   font-size: 0.8em;
-  padding: 0.12em 0.32em;
+  padding: 0.12em 0.35em;
   border-radius: 4px;
+  border: 1px solid var(--s-line);
   background: var(--s-code-bg);
+  color: var(--s-accent);
   overflow-wrap: anywhere;
 }
 
-.prose a :not(pre) > code,
-.prose a > code {
+:is(.prose, .home) a :not(pre) > code,
+:is(.prose, .home) a > code {
   color: inherit;
 }
 
